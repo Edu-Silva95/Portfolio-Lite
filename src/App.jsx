@@ -5,8 +5,7 @@ function App() {
   return (
     <>
       <nav className="nav">
-        {" "}
-        Eduardo Malta Silva
+        <span className="nav-brand">Eduardo Malta Silva</span>
         <ul>
           <li>
             <a href="#about">About</a>
@@ -56,7 +55,7 @@ function App() {
       </section>
 
       <section className="center-section">
-        <h2>About My</h2>
+        <h2 id="about-title">About My</h2>
         <div className="about-me">
           <div className="about-card">
             <h3>Past</h3>
@@ -99,8 +98,8 @@ function App() {
           </div>
         </div>
 
-        <h1>Skills</h1>
-        <h2>Frontend</h2>
+        <h1 id="skills-title">Skills</h1>
+        <h2 className="center-section h2">Frontend</h2>
         <ul>
           <li>HTML</li>
           <li>JavaScript</li>
@@ -109,7 +108,7 @@ function App() {
           <li>Next.js</li>
         </ul>
 
-        <h2>Styling & Design</h2>
+        <h2 className="center-section h2">Styling & Design</h2>
         <ul>
           <li>CSS</li>
           <li>SCSS</li>
@@ -117,7 +116,7 @@ function App() {
           <li>Figma</li>
         </ul>
 
-        <h2>Miscellaneous</h2>
+        <h2 className="center-section h2">Miscellaneous</h2>
         <ul>
           <li>Webpack</li>
           <li>UI/UX design processes</li>
@@ -126,43 +125,98 @@ function App() {
         </ul>
       </section>
 
-      <section className="Projects-section">
+      <section className="projects-section">
         <h2>Projects</h2>
 
-        <h3>Portfolio OS</h3>
-        <p>Made with: React, Tailwind CSS, HTML, js-dos</p>
-        <p>
-          A Windows(OS)-like portfolio, made with React and Tailwind CSS. It
-          features many well known features of a desktop environment with
-          draggable windows, a taskbar, create and delete files & folders, a
-          built-in browser, playable DOOM freeware game as well as the Chrome
-          Dino game, start menu and many more. The portfolio showcases my
-          projects and skills in a unique and interactive way.
-        </p>
+        <div className="project-card">
+          <div className="project-image">
+            <img
+              src="./src/assets/portfolioOS.png"
+              alt="Portfolio OS screenshot"
+            />
+          </div>
 
-        <h3>ShopListy</h3>
-        <p>Made with: Ruby on Rails, HTML, SCSS, PostgreSQL, JavaScript</p>
-        <p>
-          A web application that allows users to create and manage shopping
-          lists. Users can add/remove items to lists, add external items
-          (missing from DB), view the list in an interactive way, have a
-          profile, friendlist and share lists. And many other features. This was
-          my first full stack project, and it was a great learning experience.
-        </p>
+          <div className="project-content">
+            <h3>Portfolio OS</h3>
+            <p>Made with: React, Tailwind CSS, HTML, js-dos</p>
+            <p>
+              A Windows(OS)-like portfolio, made with React and Tailwind CSS. It
+              features draggable windows, a taskbar, file management, a built-in
+              browser, playable DOOM freeware game, Chrome Dino game, start menu
+              and many more.
+            </p>
+          </div>
+        </div>
 
-        <h3>Smart Expense Categorizer(AI)</h3>
-        <p>
-          Made with: React, TypeScript, Express, PostgreSQL, Node.js, Vite and
-          AI API (Groq)
-        </p>
-        <p>
-          An AI-powered personal finance application that automatically
-          categorizes expenses, explains its predictions, and provides an
-          overview of spending habits. Built as a full-stack application with
-          features like Expense Categorization, Expense Management, Dashboard,
-          User-based Expenses.
-        </p>
+        <div className="project-card">
+          <div className="project-image">
+            <img src="./src/assets/shoplisty.png" alt="ShopListy screenshot" />
+          </div>
+
+          <div className="project-content">
+            <h3>ShopListy</h3>
+            <p>Made with: Ruby on Rails, HTML, SCSS, PostgreSQL, JavaScript</p>
+            <p>
+              A web application that allows users to create and manage shopping
+              lists, add and remove items, manage profiles, connect with friends
+              and share lists.
+            </p>
+          </div>
+        </div>
+
+        <div className="project-card">
+          <div className="project-image">
+            <img
+              src="./src/assets/ExpenseCategorizer.png"
+              alt="Smart Expense Categorizer screenshot"
+            />
+          </div>
+
+          <div className="project-content">
+            <h3>Smart Expense Categorizer (AI)</h3>
+            <p>
+              Made with: React, TypeScript, Express, PostgreSQL, Node.js, Vite
+              and Groq API
+            </p>
+            <p>
+              An AI-powered personal finance application that automatically
+              categorizes expenses, explains its predictions, and provides an
+              overview of spending habits.
+            </p>
+          </div>
+        </div>
       </section>
+      <ul className="contact-links">
+        <li>
+          <a href="mailto:joaomalta4@hotmail.com">Email</a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/joão-eduardo-malta-silva"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/Edu-Silva95"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+            Resume
+          </a>
+        </li>
+      </ul>
+      <footer className="footer">
+        Eduardo Malta Silva. All rights reserved.
+      </footer>
     </>
   );
 }

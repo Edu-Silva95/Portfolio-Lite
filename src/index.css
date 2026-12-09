@@ -6,11 +6,51 @@
 
 body {
   font-family: Roboto, sans-serif;
-  background-color: #f5f5f5;
-  color: #333;
-  padding: 20px 20px;
+  background-color: var(--primary);
+  color: var(--tertiary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  padding: clamp(20px, 5vw, 56px) clamp(16px, 5vw, 64px);
+  overflow-wrap: anywhere;
 }
 
 button {
   cursor: pointer;
+}
+
+:root,
+.dark {
+  --primary: #111821;
+  --primary-dark: #223247;
+  --primary-light: #2e4a6f;
+  --secondary: #e31b6d;
+  --tertiary: #fff;
+  --tertiary-dark: #a9bbd3;
+
+  --light: 300;
+  --medium: 400;
+  --bold: 500;
+  --bolder: 600;
+
+  --card-bg: #223247;
+  --card-text: #e31b6d;
+}
+
+/* Light theme */
+.light {
+  --primary: #f5f7fa;
+  --primary-dark: #e2e8f0;
+  --primary-light: #cbd5e1;
+  --secondary: #d4145a;
+  --tertiary: #111821;
+  --tertiary-dark: #475569;
+
+  --light: 300;
+  --medium: 400;
+  --bold: 500;
+  --bolder: 600;
+
+  --card-bg: #ffffff;
+  --card-text: #d4145a;
 }
