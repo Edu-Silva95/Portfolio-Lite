@@ -1,0 +1,125 @@
+.top-section {
+  margin-top: 100px;
+  margin-bottom: 200px;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 120px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.top-section-image {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.top-section-image img {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-text {
+  margin-top: 100px;
+}
+
+.hero-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+#resume-btn {
+  margin-top: 20px;
+  background: transparent;
+  border: 2px solid #dd55ff;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+/* Center Part */
+
+.center-section {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 200px;
+}
+
+.center-section h2 {
+  font-size: 4rem;
+  margin-bottom: 100px;
+}
+
+.about-me {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-card {
+  padding: 30px;
+  text-align: left;
+}
+
+.about-card h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .top-section {
+    margin-top: 60px;
+    margin-bottom: 120px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .top-section-image {
+    justify-content: center;
+  }
+
+  .top-section-image img {
+    max-width: 360px;
+  }
+
+  .hero-text {
+    margin-top: 0;
+  }
+
+  .about-me {
+    grid-template-columns: 1fr;
+  }
+}
