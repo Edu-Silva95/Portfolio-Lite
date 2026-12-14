@@ -1,5 +1,9 @@
 import "./App.css";
 import heroImage from "./assets/Photo.png";
+import portfolioOSImage from "./assets/portfolioOS.png";
+import shopListyImage from "./assets/shoplisty.png";
+import expenseCategorizerImage from "./assets/ExpenseCategorizer.png";
+import chefieImage from "./assets/Chefie.png";
 
 function GitHubIcon() {
   return (
@@ -181,10 +185,7 @@ function App() {
 
         <div className="project-card">
           <div className="project-image">
-            <img
-              src="./src/assets/portfolioOS.png"
-              alt="Portfolio OS screenshot"
-            />
+            <img src={portfolioOSImage} alt="Portfolio OS screenshot" />
           </div>
 
           <div className="project-content">
@@ -212,7 +213,7 @@ function App() {
 
         <div className="project-card">
           <div className="project-image">
-            <img src="./src/assets/shoplisty.png" alt="ShopListy screenshot" />
+            <img src={shopListyImage} alt="ShopListy screenshot" />
           </div>
 
           <div className="project-content">
@@ -240,7 +241,7 @@ function App() {
         <div className="project-card">
           <div className="project-image">
             <img
-              src="./src/assets/ExpenseCategorizer.png"
+              src={expenseCategorizerImage}
               alt="Smart Expense Categorizer screenshot"
             />
           </div>
@@ -269,7 +270,7 @@ function App() {
 
         <div className="project-card">
           <div className="project-image">
-            <img src="./src/assets/Chefie.png" alt="Chefie Webapp screenshot" />
+            <img src={chefieImage} alt="Chefie Webapp screenshot" />
           </div>
 
           <div className="project-content">
@@ -291,7 +292,10 @@ function App() {
               functionality.
             </p>
 
-            <ProjectLink href="https://chefie-dry-sound-571.fly.dev/" type="live" />
+            <ProjectLink
+              href="https://chefie-dry-sound-571.fly.dev/"
+              type="live"
+            />
             <ProjectLink
               href="https://github.com/Edu-Silva95/Chefie"
               type="repo"
@@ -301,7 +305,7 @@ function App() {
 
         <div className="project-card">
           <div className="project-image">
-            <img src="" alt="Chefie Webapp screenshot" />
+            <img alt="Chefie Webapp screenshot" />
           </div>
 
           <div className="project-content">
