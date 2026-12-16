@@ -1,9 +1,11 @@
 import "./App.css";
+import { useState, useEffect } from "react";
 import heroImage from "./assets/Photo.png";
 import portfolioOSImage from "./assets/portfolioOS.png";
 import shopListyImage from "./assets/shoplisty.png";
 import expenseCategorizerImage from "./assets/ExpenseCategorizer.png";
 import chefieImage from "./assets/Chefie.png";
+import resumePdf from "./assets/CV_Eduardo_Malta_Silva_2026.pdf";
 
 function GitHubIcon() {
   return (
@@ -46,26 +48,108 @@ function ProjectLink({ href, type }) {
   );
 }
 
+function scrollDown() {
+  document.getElementById("about")?.scrollIntoView({
+    behavior: "smooth",
+  });
+}
+
+function scrollToSection(event) {
+  event.preventDefault();
+  document.getElementById(event.currentTarget.hash.slice(1))?.scrollIntoView({
+    behavior: "smooth",
+  });
+}
+
 function App() {
+  const [showScrollUp, setShowScrollUp] = useState(false);
+  const [isNavOpen, setIsNavOpen] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      const aboutSection = document.getElementById("about");
+
+      if (aboutSection) {
+        const aboutPosition = aboutSection.offsetTop;
+
+        setShowScrollUp(window.scrollY >= aboutPosition);
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  function ScrollUp() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
+  function handleNavClick(event) {
+    if (event.currentTarget.hash) {
+      scrollToSection(event);
+    }
+
+    setIsNavOpen(false);
+  }
+
   return (
     <main className="content-sheet">
-      <nav className="nav">
+      <nav
+        className={`nav${isNavOpen ? " nav-open" : ""}`}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setIsNavOpen(false);
+          }
+        }}
+      >
         <span className="nav-brand">Eduardo Malta Silva</span>
-        <ul>
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-label={isNavOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={isNavOpen}
+          aria-controls="site-navigation"
+          onClick={() => setIsNavOpen((open) => !open)}
+        >
+          <span className="menu-bar" />
+          <span className="menu-bar" />
+          <span className="menu-bar" />
+        </button>
+        <ul id="site-navigation">
           <li>
-            <a href="#about">About</a>
+            <a href="#about" onClick={handleNavClick}>
+              About
+            </a>
           </li>
           <li>
-            <a href="#skills-title">Skills</a>
+            <a href="#skills-title" onClick={handleNavClick}>
+              Skills
+            </a>
           </li>
           <li>
-            <a href="#projects">Projects</a>
+            <a href="#projects" onClick={handleNavClick}>
+              Projects
+            </a>
           </li>
           <li>
-            <a href="#contacts">Contact</a>
+            <a href="#contacts" onClick={handleNavClick}>
+              Contact
+            </a>
           </li>
           <li>
-            <a href="/resume.pdf">Resume</a>
+            <a
+              href={resumePdf}
+              download="Eduardo_Malta_Silva_CV.pdf"
+              onClick={handleNavClick}
+            >
+              Resume
+            </a>
           </li>
         </ul>
       </nav>
@@ -85,14 +169,14 @@ function App() {
               I am also a team player and enjoy collaborating with other
               developers and designers to create high-quality products.
             </p>
-            <button
+            <a
               id="resume-btn"
-              onClick={() => window.open("/path/to/resume.pdf", "_blank")}
+              href={resumePdf}
+              download="Eduardo_Malta_Silva_CV.pdf"
             >
               Get my resume
-            </button>
+            </a>
           </div>
-
           <div className="top-section-image">
             <div className="image-frame">
               <img src={heroImage} alt="Image of myself" />
@@ -100,7 +184,20 @@ function App() {
           </div>
         </div>
       </section>
-
+      <div className="ScrollDownContainer">
+        <button
+          id="scrollDownBtn"
+          onClick={scrollDown}
+          aria-label="Scroll down to About"
+        >
+          <svg aria-hidden="true" viewBox="0 0 32 48" fill="none">
+            <rect x="5" y="2" width="22" height="32" rx="11" />
+            <path className="mouse-wheel" d="M16 10v8" />
+            <path d="m11 42 5 5 5-5" />
+          </svg>
+          <span>Scroll down</span>
+        </button>
+      </div>
       <section className="center-section" id="about">
         <h2 id="about-title">About My</h2>
         <div className="about-me">
@@ -354,7 +451,7 @@ function App() {
           </a>
         </li>
         <li>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+          <a href={resumePdf} download="Eduardo_Malta_Silva_CV.pdf">
             Resume
           </a>
         </li>
@@ -362,6 +459,18 @@ function App() {
       <footer className="footer">
         © 2026 Eduardo Malta Silva. All rights reserved.
       </footer>
+      {showScrollUp && (
+        <button
+          className="ScrollUpButton"
+          onClick={ScrollUp}
+          aria-label="Scroll to top"
+          title="Scroll to top"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5m-6 6 6-6 6 6" />
+          </svg>
+        </button>
+      )}
     </main>
   );
 }
